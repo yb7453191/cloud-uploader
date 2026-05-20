@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Cloud Uploader</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header>
+    <a href="index.html" class="logo" style="text-decoration: none;">
+      ☁️ <span>Cloud</span>Uploader <span>Admin</span>
+    </a>
+    <a href="index.html" class="admin-link">
+      🏠 Uploader Page
+    </a>
+  </header>
+
+  <main class="container" style="max-width: 1000px; padding: 2rem;">
+    <div class="admin-header">
+      <div>
+        <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.2rem;">Uploaded Files</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;" id="admin-user-info">Logged in as admin</p>
+      </div>
+      <button class="logout-btn" id="btn-logout">Logout</button>
+    </div>
+
+    <div class="table-container">
+      <table id="files-table">
+        <thead>
+          <tr>
+            <th>File Details</th>
+            <th>Size</th>
+            <th>Uploaded At</th>
+            <th style="width: 100px; text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="files-list">
+          <!-- Dynamically populated rows -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <div class="empty-icon">📂</div>
+      <h3>No files uploaded yet</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Uploaded files will appear here automatically.</p>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Uploader - Fast & Unlimited Uploads</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <!-- Background Glowing Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Warning Banner for Firebase Config -->
+  <div id="config-warning" class="config-warning" style="display: none;">
+    <div>
+      <strong>Firebase Configuration Required:</strong> You need to set up Firebase in <code>firebase-config.js</code> to enable uploads.
+    </div>
+    <button class="config-warning-btn" onclick="window.location.href='login.html'">Go to Admin</button>
+  </div>
+
+  <header>
+    <div class="logo">
+      ☁️ <span>Cloud</span>Uploader
+    </div>
+    <a href="admin.html" class="admin-link">
+      🔑 Admin Panel
+    </a>
+  </header>
+
+  <main class="container">
+    <div class="dropzone" id="dropzone">
+      <div class="dropzone-icon">📤</div>
+      <h2 class="dropzone-title">Drag & Drop Files or Folders</h2>
+      <p class="dropzone-desc">Supports single files, multiple files, and nested directories up to 10GB</p>
+      
+      <div style="display: flex; justify-content: center; gap: 1rem;">
+        <button class="browse-btn" id="btn-select-files">Select Files</button>
+        <button class="browse-btn" id="btn-select-folder" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none;">Select Folder</button>
+      </div>
+
+      <input type="file" id="file-input" class="file-input" multiple>
+      <input type="file" id="folder-input" class="file-input" webkitdirectory directory multiple>
+    </div>
+
+    <!-- Active Uploading Queue -->
+    <section class="queue-section" id="queue-section">
+      <h3 class="queue-title">Active Uploads</h3>
+      <div class="queue-list" id="queue-list">
+        <!-- Templates will be added dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Upload History (Session Only) -->
+    <section class="history-section" id="history-section">
+      <h3 class="queue-title" style="color: var(--success-color);">Successfully Uploaded</h3>
+      <div class="history-list" id="history-list">
+        <!-- Templates will be added dynamically by JS -->
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>
